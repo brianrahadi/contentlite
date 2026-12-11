@@ -5,6 +5,7 @@ A free, private feed cleaner for **Instagram**, made for **iPhone** (Safari) and
 - **No ads.** Removes "Sponsored" posts, including localised labels such as *Bersponsor*.
 - **No Reels.** Hides the Reels tab, the endless Reels player and "Suggested reels" blocks. **Videos from people you follow stay.** Opening a single Reel shows it as a normal post.
 - **No suggestions.** Hides suggested posts, Reels from accounts you don't follow, and "Suggested for you" account lists.
+- **Watched and muted stories are removed** from the stories tray. New stories and your own stay.
 - **Seen posts are removed.** A post counts as seen once at least half of it has been on screen for about a second. Next time you open the feed it's gone.
 - **"You're all caught up."** When you've seen everything, you get a clear message instead of an empty or endless feed. You can tap *Check for new posts* or *Show posts I've seen*.
 - **Stays on your device.** There is no server, account or tracking.

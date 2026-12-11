@@ -7,8 +7,12 @@
   nav { width: 180px; padding: 12px; }
   nav a { display: block; padding: 6px 0; color: #000; text-decoration: none; }
   main { width: 470px; max-width: 100%; }
-  .stories { height: 90px; display: flex; gap: 10px; padding: 10px; border-bottom: 1px solid #eee; }
-  .stories i { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7); }
+  .stories { padding: 10px; border-bottom: 1px solid #eee; overflow-x: auto; }
+  .stories ul { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .stories li { width: 66px; text-align: center; font-size: 11px; }
+  .stories [role=button] { position: relative; width: 66px; height: 66px; }
+  .stories canvas { position: absolute; inset: 0; }
+  .stories .av { position: absolute; inset: 5px; border-radius: 50%; background: #ccc; }
   article { height: 900px; border-bottom: 1px solid #ddd; padding: 8px; box-sizing: border-box; }
   article .media { height: 600px; background: #e9e9e9; margin: 8px -8px; }
   header { display: flex; gap: 6px; align-items: center; }
@@ -31,7 +35,15 @@
   <div><span><div><a href="/me/">Profile</a></div></span></div>
 </nav>
 <main role="main">
-  <div class="stories"><i></i><i></i><i></i><i></i></div>
+  <div class="stories"><ul>
+    <li id="story-own"><div role="button" aria-label="Your story"><span class="av"></span></div>Your story</li>
+    <li id="story-new"><div role="button" aria-label="Story by alice, not seen"><canvas width="66" height="66" data-ring="new"></canvas><span class="av"></span></div>alice</li>
+    <li id="story-seen"><div role="button" aria-label="Story by bob, seen"><canvas width="66" height="66" data-ring="seen"></canvas><span class="av"></span></div>bob</li>
+    <li id="story-ring-new"><div role="button" aria-label="Story by carol"><canvas width="66" height="66" data-ring="new"></canvas><span class="av"></span></div>carol</li>
+    <li id="story-ring-seen"><div role="button" aria-label="Story by dave"><canvas width="66" height="66" data-ring="seen"></canvas><span class="av"></span></div>dave</li>
+    <li id="story-muted"><div role="button" aria-label="Story by erin" style="opacity:.5"><canvas width="66" height="66" data-ring="seen"></canvas><span class="av"></span></div>erin</li>
+    <li id="story-later"><div role="button" aria-label="Story by frank, not seen"><canvas width="66" height="66" data-ring="new"></canvas><span class="av"></span></div>frank</li>
+  </ul></div>
   <article id="normal-a">
     <header><a href="/alice/"><span>alice</span></a><span>•</span><a href="/p/AAAAA1/"><time>2h</time></a></header>
     <div class="media"></div><span>Sunset at the beach</span>
@@ -72,6 +84,16 @@
   </article>
 </main>
 <script>
+  // Story rings are drawn on canvas, like Instagram does.
+  document.querySelectorAll('canvas[data-ring]').forEach((c) => {
+    const x = c.getContext('2d');
+    if (c.dataset.ring === 'new') {
+      const g = x.createLinearGradient(0, 66, 66, 0);
+      g.addColorStop(0, '#f9ce34'); g.addColorStop(0.5, '#ee2a7b'); g.addColorStop(1, '#6228d7');
+      x.strokeStyle = g;
+    } else x.strokeStyle = '#c7c7c7';
+    x.lineWidth = 3; x.beginPath(); x.arc(33, 33, 31, 0, Math.PI * 2); x.stroke();
+  });
   // Simulate infinite scroll adding an ad later.
   setTimeout(() => {
     const a = document.createElement('article');

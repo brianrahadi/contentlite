@@ -88,6 +88,17 @@ async function extensionTests() {
   check('caption mentioning "Sponsored" NOT hidden', h['normal-b'] === '');
   check('ad added later (infinite scroll) hidden', h['late-ad'] === 'sponsored');
   check('Reels tab hidden', await page.$eval('#nav-reels', (a) => getComputedStyle(a).display === 'none'));
+  const story = (page) => page.$$eval('.stories li', (ls) => Object.fromEntries(ls.map((l) => [l.id, l.getAttribute('data-cf-hidden') || ''])));
+  let st = await story(page);
+  check('your own story stays', st['story-own'] === '', JSON.stringify(st));
+  check('new story stays', st['story-new'] === '' && st['story-ring-new'] === '' && st['story-later'] === '', JSON.stringify(st));
+  check('watched story hidden (label)', st['story-seen'] === 'story-seen');
+  check('watched story hidden (grey ring, no label)', st['story-ring-seen'] === 'story-seen');
+  check('muted story hidden', st['story-muted'] === 'story-muted');
+  await page.$eval('#story-later [role=button]', (b) => b.setAttribute('aria-label', 'Story by frank, seen'));
+  await sleep(2500);
+  st = await story(page);
+  check('story hidden once you have watched it (no reload)', st['story-later'] === 'story-seen', JSON.stringify(st));
   check('no caught-up message while there are new posts', (await shadowText(page, '.cu, .cu-bar')) === null);
 
   // ---- 2. seen tracking
@@ -176,6 +187,8 @@ async function iphoneUserscriptTests() {
   check('[iPhone] ads, suggested and suggested reels hidden; followed video stays',
     h['sponsored-en'] === 'sponsored' && h['suggested-follow'] === 'suggested' &&
     h['suggested-reels'] !== '' && h['suggested-accounts'] !== '' && h['followed-video'] === '', JSON.stringify(h));
+  const stI = await page.$$eval('.stories li', (ls) => ls.filter((l) => !l.hasAttribute('data-cf-hidden')).map((l) => l.id));
+  check('[iPhone] only your own and new stories remain', stI.join() === 'story-own,story-new,story-ring-new,story-later', stI.join());
   check('[iPhone] Reels tab in bottom bar hidden', await page.$eval('#nav-reels', (a) => getComputedStyle(a).display === 'none'));
   await page.screenshot({ path: path.join(shots, 'iphone-feed.png') });
 

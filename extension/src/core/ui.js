@@ -81,7 +81,7 @@
   function fmtStats(site, stats) {
     const parts = [];
     const name = { ads: ['ad', 'ads'], shorts: site.id === 'youtube' ? ['short', 'shorts'] : ['reel', 'reels'],
-      suggested: ['suggested', 'suggested'], seen: ['seen', 'seen'] };
+      suggested: ['suggested', 'suggested'], seen: ['seen', 'seen'], stories: ['story', 'stories'] };
     for (const k of Object.keys(site.features)) {
       if (stats[k]) parts.push(stats[k].toLocaleString() + ' ' + name[k][stats[k] === 1 ? 0 : 1]);
     }

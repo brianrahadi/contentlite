@@ -7,7 +7,7 @@
 (function (g) {
   'use strict';
   const CF = (g.CleanFeed = g.CleanFeed || {});
-  CF.version = '0.2.0';
+  CF.version = '0.3.0';
   CF.sites = CF.sites || {};
   // Build-time options (set from cleanfeed.config.json by scripts/build.mjs).
   CF.options = Object.assign({ timeLimit: false }, CF.options);
@@ -22,6 +22,7 @@
     shorts:    { label: 'Hide short videos (Reels / Shorts)', default: true },
     suggested: { label: 'Hide suggested content', default: false },
     seen:      { label: 'Hide posts you have already seen', default: true },
+    stories:   { label: 'Hide stories you have watched or muted', default: true },
   };
 
   /**
