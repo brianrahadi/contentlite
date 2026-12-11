@@ -1,0 +1,5 @@
+{
+  "sites": ["instagram"],
+  "availableSites": ["instagram", "youtube", "twitter"],
+  "timeLimit": false
+}

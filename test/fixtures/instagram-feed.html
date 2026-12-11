@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Instagram (test fixture)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; display: flex; background: #fff; }
+  nav { width: 180px; padding: 12px; }
+  nav a { display: block; padding: 6px 0; color: #000; text-decoration: none; }
+  main { width: 470px; max-width: 100%; }
+  .stories { height: 90px; display: flex; gap: 10px; padding: 10px; border-bottom: 1px solid #eee; }
+  .stories i { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7); }
+  article { height: 900px; border-bottom: 1px solid #ddd; padding: 8px; box-sizing: border-box; }
+  article .media { height: 600px; background: #e9e9e9; margin: 8px -8px; }
+  header { display: flex; gap: 6px; align-items: center; }
+  .carousel { padding: 12px; border-bottom: 1px solid #ddd; }
+  /* Phone layout: Instagram's bottom tab bar */
+  @media (max-width: 700px) {
+    body { display: block; }
+    nav { position: fixed; left: 0; right: 0; bottom: 0; width: auto; height: 50px; padding: 0 12px; display: flex;
+          justify-content: space-around; align-items: center; background: #fff; border-top: 1px solid #ddd; z-index: 5; }
+    nav div { flex: 1; text-align: center; }
+    main { padding-bottom: 60px; }
+  }
+</style></head>
+<body>
+<nav>
+  <div><span><div><a href="/">Home</a></div></span></div>
+  <div><span><div><a href="/explore/">Explore</a></div></span></div>
+  <div><span><div><a href="/reels/" id="nav-reels"><svg aria-label="Reels" width="0" height="0"></svg>Reels</a></div></span></div>
+  <div><span><div><a href="/direct/inbox/">Messages</a></div></span></div>
+  <div><span><div><a href="/me/">Profile</a></div></span></div>
+</nav>
+<main role="main">
+  <div class="stories"><i></i><i></i><i></i><i></i></div>
+  <article id="normal-a">
+    <header><a href="/alice/"><span>alice</span></a><span>•</span><a href="/p/AAAAA1/"><time>2h</time></a></header>
+    <div class="media"></div><span>Sunset at the beach</span>
+  </article>
+  <article id="sponsored-en">
+    <header><a href="/brand/"><span>bigbrand</span></a><div><span>Sponsored</span></div></header>
+    <a href="/p/ADAD01/">post</a><span>Buy our shoes</span>
+  </article>
+  <article id="sponsored-id">
+    <header><a href="/merek/"><span>merek_id</span></a><div><span>Bersponsor</span></div></header>
+    <a href="/p/ADAD02/">post</a>
+  </article>
+  <article id="followed-video">
+    <header><a href="/bob/"><span>bob</span></a><span>•</span><a href="/reel/REEL01/"><time>1h</time></a></header>
+    <div class="media"><video></video></div><span>My trip (video from someone you follow)</span>
+  </article>
+  <article id="suggested-reels">
+    <div><span>Suggested reels</span></div>
+    <a href="/reel/SREEL1/">r1</a><a href="/reel/SREEL2/">r2</a>
+  </article>
+  <div class="carousel" id="suggested-accounts">
+    <div><span>Suggested for you</span><a href="/explore/people/">See all</a></div>
+    <div><a href="/stranger1/">stranger1</a> <div role="button">Follow</div></div>
+  </div>
+  <article id="suggested-text">
+    <div><span>Suggested for you</span></div>
+    <header><a href="/stranger/"><span>stranger</span></a></header>
+    <a href="/p/SUGG01/">post</a>
+  </article>
+  <article id="suggested-follow">
+    <header><a href="/someone/"><span>someone</span></a><span>•</span><div role="button">Follow</div></header>
+    <a href="/reel/SUGG02/">a reel from someone you don't follow</a>
+  </article>
+  <article id="normal-b">
+    <header><a href="/carol/"><span>carol</span></a><span>•</span><a href="/p/BBBBB2/"><time>3h</time></a></header>
+    <div class="media"></div>
+    <span>This post says "Sponsored" in its caption but is not an ad, and mentions an Ad.</span>
+  </article>
+</main>
+<script>
+  // Simulate infinite scroll adding an ad later.
+  setTimeout(() => {
+    const a = document.createElement('article');
+    a.id = 'late-ad';
+    a.innerHTML = '<header><a href="/late/"><span>late_brand</span></a><div><span>Sponsored</span></div></header><a href="/p/LATE01/">x</a>';
+    document.querySelector('main').append(a);
+  }, 600);
+</script>
+</body>
+</html>
