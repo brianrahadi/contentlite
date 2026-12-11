@@ -16,7 +16,8 @@ A free, private feed cleaner for **Instagram, YouTube and X**, made for **iPhone
 - **No ads.** Removes ads in the feed and search. Video ads are muted, skipped to the end, and the Skip button is pressed for you.
 - **No Shorts.** Removes Shorts shelves, the Shorts tab and the Shorts filter chip. Shorts links open in the normal player.
 - **No promos.** Hides "Open app" banners and YouTube Premium pop-ups.
-- Off by default, with a switch in settings: hiding home shelves, and hiding videos you've already seen.
+- **No news or Playables shelves** on Home. Other recommendations stay.
+- Off by default, with a switch in settings: hiding videos you've already seen.
 
 ### X / Twitter (x.com)
 - **No ads or suggestions.** Removes promoted posts, "Who to follow", topics and trends.

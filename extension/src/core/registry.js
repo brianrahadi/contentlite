@@ -7,7 +7,7 @@
 (function (g) {
   'use strict';
   const CF = (g.CleanFeed = g.CleanFeed || {});
-  CF.version = '0.4.0';
+  CF.version = '0.4.1';
   CF.sites = CF.sites || {};
   // Build-time options (set from cleanfeed.config.json by scripts/build.mjs).
   CF.options = Object.assign({ timeLimit: false }, CF.options);

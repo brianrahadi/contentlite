@@ -261,6 +261,8 @@ async function iphoneYouTubeAndX() {
   check('[YouTube] Shorts shelf + Shorts section hidden', yt['yt-shorts-shelf'] === 'shorts' && yt['yt-shorts-section'] === 'shorts');
   check('[YouTube] Shorts tab in bottom bar hidden', !(await shown(page, '#tab-shorts')) && await shown(page, '#tab-subs'));
   check('[YouTube] "Shorts" filter chip hidden', !(await shown(page, '#chip-shorts')));
+  check('[YouTube] "Breaking news" + Playables shelves hidden', yt['yt-news'] === 'shelf' && yt['yt-playables'] === 'shelf', JSON.stringify(yt));
+  check('[YouTube] other recommendation shelves stay', yt['yt-other-shelf'] === '');
   check('[YouTube] Premium promo bar hidden', !(await shown(page, '#yt-mealbar')));
   check('[YouTube] video ad: Skip pressed and muted', await page.evaluate(() => window.__skipped >= 1 && document.getElementById('vid').muted));
   await sleep(1500);

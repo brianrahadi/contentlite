@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "CleanFeed",
   "short_name": "CleanFeed",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Ad-free, Reels-free feeds that hide what you've already seen. Sites: Instagram, YouTube, X (Twitter).",
   "permissions": [
     "storage"

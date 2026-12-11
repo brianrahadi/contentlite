@@ -16,6 +16,8 @@
     'ytm-promoted-video-renderer', 'ytm-display-ad-renderer', 'ytm-promoted-sparkles-text-search-renderer',
     'ytm-in-feed-ad-layout-renderer',
   ].join(',');
+  const SHELF_TITLE_RE = /^(Breaking news|Top news|Latest news|News|Playables|YouTube Playables|Berita terkini|Berita utama|Berita terbaru)$/i;
+  const PLAYABLES_LINK = 'a[href^="/playables"], a[href*="/gaming/games"]';
   const OPEN_APP_RE = /^(Open App|Open the app|Open in app|Open YouTube|Buka aplikasi|Buka Aplikasi)$/i;
   const NAG_RE = /(try youtube premium|get youtube premium|youtube premium.*(free|trial)|coba youtube premium|open the youtube app)/i;
   const NOT_NOW_RE = /^(not now|no thanks|skip trial|dismiss|lain kali|tidak, terima kasih|nanti saja)$/i;
@@ -41,7 +43,7 @@
       ads: { label: 'Block ads (feed, search & skip video ads)' },
       shorts: { label: 'Hide Shorts (Shorts links open in the normal player)' },
       promos: { label: 'Hide promos ("open the app", Premium pop-ups)' },
-      suggested: { label: 'Hide home shelves (news, trending, playables…)', default: false },
+      suggested: { label: 'Hide news & Playables (games) shelves', default: true },
       seen: { label: 'Hide videos you have already seen or watched', default: false },
     },
 
@@ -51,6 +53,7 @@
       'ytm-rich-item-renderer', 'ytm-video-with-context-renderer', 'ytm-compact-video-renderer',
       'ytm-reel-shelf-renderer', 'ytm-rich-section-renderer', 'ytm-shorts-lockup-view-model',
       'ytm-shorts-lockup-view-model-v2', 'ytm-promoted-sparkles-web-renderer', 'ad-slot-renderer',
+      'ytm-shelf-renderer', 'ytd-shelf-renderer', 'ytm-rich-shelf-renderer', 'ytd-rich-shelf-renderer',
     ].join(','),
 
     isFeedPage: (loc) => loc.pathname === '/' || loc.pathname === '/feed/subscriptions',
@@ -59,8 +62,11 @@
       { id: 'ad-slot', feature: 'ads', test: (el) => el.matches(AD_SEL) || dom.has(el, AD_SEL) },
       { id: 'shorts', feature: 'shorts', test: (el) => el.matches(SHORTS_SEL) || dom.has(el, SHORTS_SEL) },
       {
+        // Only the news and Playables (games) shelves; other recommendations stay.
         id: 'shelf', feature: 'suggested',
-        test: (el) => /^yt[dm]-rich-section-renderer$/i.test(el.tagName) && location.pathname === '/',
+        test: (el) => /^yt[dm]-(rich-section|shelf|rich-shelf)-renderer$/i.test(el.tagName) &&
+          (dom.has(el, PLAYABLES_LINK) || dom.headingMatches(el, SHELF_TITLE_RE) ||
+           dom.leaves(el, 'span, yt-formatted-string, div', 40).slice(0, 12).some((n) => SHELF_TITLE_RE.test(dom.text(n)))),
       },
     ],
 
