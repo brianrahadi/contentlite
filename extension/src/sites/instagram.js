@@ -16,6 +16,11 @@
   const SUGGESTED_REELS_RE = /^(Suggested reels|Reels for you|Reels yang disarankan|Reels untuk Anda)$/i;
   const SUGGESTED_ACCOUNTS_RE = /^(Suggested for you|Suggestions for you|Disarankan untuk Anda|Saran untuk Anda)$/i;
   const FOLLOW_RE = /^(Follow|Ikuti)$/i;
+  const THREADS_LINK = 'a[href*="threads.net"], a[href*="threads.com"]';
+  const OPEN_APP_RE = /^(Open app|Open the app|Open in app|Use the app|Get the app|Get app|Switch to the app|Open Instagram|Use app|Buka aplikasi|Buka di aplikasi|Gunakan aplikasi|Dapatkan aplikasi)$/i;
+  const APP_STORE_LINK = 'a[href*="apps.apple.com"], a[href*="itunes.apple.com"], a[href*="play.google.com"], a[href^="https://www.instagram.com/download"]';
+  const NAG_RE = /(turn on notifications|save your login info|save login info|add instagram to your home screen|get the full experience|aktifkan notifikasi|simpan info login)/i;
+  const NOT_NOW_RE = /^(not now|lain kali|nanti saja|bukan sekarang|cancel|batal)$/i;
 
   // ------------------------------------------------------------- stories
   // Instagram labels story buttons like "Story by alice, not seen" / "…, seen".
@@ -103,6 +108,8 @@
       suggested: { label: 'Hide suggested posts, Reels & accounts', default: true },
       seen: {},
       stories: {},
+      explore: {},
+      promos: { label: 'Hide Threads & promos ("open the app", nag pop-ups)' },
     },
 
     itemSelector: 'article',
@@ -110,6 +117,11 @@
     isFeedPage: (loc) => loc.pathname === '/',
 
     rules: [
+      {
+        // Threads posts / "Discover more on Threads" blocks pushed into the feed.
+        id: 'threads', feature: 'promos',
+        test: (el) => dom.has(el, THREADS_LINK) || dom.leaves(el, 'span, div', 60).some((n) => /^(threads|more on threads|discover more on threads)$/i.test(dom.text(n))),
+      },
       {
         id: 'sponsored', feature: 'ads',
         test: (el) => {
@@ -133,11 +145,33 @@
       },
     ],
 
+    // Explore: hide the grid of recommended posts on /explore/ only. The search
+    // box stays, and search results / hashtag / place pages are untouched.
+    pageCss: [
+      {
+        feature: 'explore', match: /^\/explore\/?$/,
+        selectors: [
+          'main a[href^="/p/"]', 'main a[href^="/reel/"]',
+          'main div:has(> a[href^="/p/"])', 'main div:has(> a[href^="/reel/"])',
+          'main [data-visualcompletion="loading-state"]', 'main [role="progressbar"]',
+        ],
+      },
+    ],
+
     caughtUpText: "You've seen all the new posts from people you follow.",
 
     // "Suggested for you" account carousels (feed) and the desktop sidebar list.
     onScan(ctx) {
       if (ctx.on('stories')) hideWatchedStories(ctx);
+      if (ctx.on('promos')) {
+        dom.hideBanners(ctx, 'promos', OPEN_APP_RE, APP_STORE_LINK + ', ' + THREADS_LINK);
+        dom.dismissDialogs(NAG_RE, NOT_NOW_RE);
+        // Full-page "Save your login info?" screen after logging in.
+        if (/^\/accounts\/onetap/.test(location.pathname)) {
+          const b = Array.from(document.querySelectorAll('button, [role="button"]')).find((x) => NOT_NOW_RE.test(dom.text(x)));
+          if (b && !b.__cfClicked) { b.__cfClicked = true; b.click(); }
+        }
+      }
       if (!ctx.on('suggested')) return;
       const main = document.querySelector('main') || document.body;
       for (const a of document.querySelectorAll('a[href^="/explore/people"]')) {

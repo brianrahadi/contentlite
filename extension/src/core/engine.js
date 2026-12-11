@@ -132,6 +132,10 @@
         // (e.g. :has on old engines) can't knock out the others.
         for (const sel of selectors) css += `\n${sel} { display: none !important; }`;
       }
+      for (const pc of this.site.pageCss) {
+        if (!this.on(pc.feature) || !pc.match.test(location.pathname)) continue;
+        for (const sel of pc.selectors) css += `\n${sel} { display: none !important; }`;
+      }
       style.textContent = css;
     }
 
@@ -196,13 +200,17 @@
       const feed = this.safe(() => this.site.isFeedPage(location));
       if (feed && this.on('seen') && !this.showSeen && this.site.caughtUp !== false &&
           Date.now() - this.pageStart > 2500) {
+        // Only real posts count (hidden ones, or ones with an id): spacers,
+        // loaders and "show more" rows are ignored.
         let total = 0, visible = 0, unseen = 0;
         for (const el of document.querySelectorAll(this.site.itemSelector)) {
-          total++;
-          if (el.closest(`[${HIDDEN}]`)) continue;
-          visible++;
+          const hidden = !!el.closest(`[${HIDDEN}]`);
           const st = this.state.get(el);
-          if (!st || !st.id || !this.seen.has(st.id)) unseen++;
+          if (!hidden && !(st && st.id)) continue;
+          total++;
+          if (hidden) continue;
+          visible++;
+          if (!this.seen.has(st.id)) unseen++;
         }
         const doc = document.documentElement;
         const nearBottom = innerHeight + scrollY >= doc.scrollHeight - innerHeight * 1.5;

@@ -1,16 +1,32 @@
 # CleanFeed
 
-A free, private feed cleaner for **Instagram**, made for **iPhone** (Safari) and also usable on desktop:
+A free, private feed cleaner for **Instagram, YouTube and X**, made for **iPhone** (Safari) and also usable on desktop.
+
+### Instagram
 
 - **No ads.** Removes "Sponsored" posts, including localised labels such as *Bersponsor*.
 - **No Reels.** Hides the Reels tab, the endless Reels player and "Suggested reels" blocks. **Videos from people you follow stay.** Opening a single Reel shows it as a normal post.
 - **No suggestions.** Hides suggested posts, Reels from accounts you don't follow, and "Suggested for you" account lists.
 - **Watched and muted stories are removed** from the stories tray. New stories and your own stay.
 - **Seen posts are removed.** A post counts as seen once at least half of it has been on screen for about a second. Next time you open the feed it's gone.
+- **Explore is switched off.** The grid is hidden, but search, search results and hashtag pages still work.
+- **No Threads or promos.** Removes Threads posts and links and "Open the app" banners, and dismisses "Turn on notifications" / "Save login info" pop-ups.
 - **"You're all caught up."** When you've seen everything, you get a clear message instead of an empty or endless feed. You can tap *Check for new posts* or *Show posts I've seen*.
-- **Stays on your device.** There is no server, account or tracking.
+### YouTube (m.youtube.com)
+- **No ads.** Removes ads in the feed and search. Video ads are muted, skipped to the end, and the Skip button is pressed for you.
+- **No Shorts.** Removes Shorts shelves, the Shorts tab and the Shorts filter chip. Shorts links open in the normal player.
+- **No promos.** Hides "Open app" banners and YouTube Premium pop-ups.
+- Off by default, with a switch in settings: hiding home shelves, and hiding videos you've already seen.
 
-The design is reusable: one generic engine plus a small adapter file per site. YouTube and X/Twitter adapters are already written and switched off. See [Adding / enabling sites](#adding--enabling-sites).
+### X / Twitter (x.com)
+- **No ads or suggestions.** Removes promoted posts, "Who to follow", topics and trends.
+- **Seen posts are removed** from Home, with the same "You're all caught up" screen.
+- **Explore is switched off.** Trends and tabs are hidden, but search still works.
+- **No promos.** Hides Premium, Grok and "open the app" prompts.
+
+Everything **stays on your device**. There is no server, account or tracking.
+
+The design is reusable: one generic engine plus a small adapter file per site. See [Adding / enabling sites](#adding--enabling-sites).
 
 ## How it works (and why it's not a plain website)
 
@@ -27,10 +43,11 @@ A website can't change instagram.com, and nothing can change the Instagram **app
 2. Open the Userscripts app and pick a folder for your scripts, for example *iCloud Drive › Userscripts*.
 3. In Safari, open https://raw.githubusercontent.com/brianrahadi/contentlite/main/dist/cleanfeed.user.js, tap the **Userscripts** icon in the address bar, then **Install**. (Or copy the file into the folder with the Files app.) Updates come from the same link.
 4. Go to **Settings › Apps › Safari › Extensions › Userscripts**. Turn it on and set **instagram.com** to *Allow*.
-5. Open **instagram.com** in Safari and log in. You'll see a small green **CF** button above the bottom bar; tap it for settings.
+5. Do the same for **youtube.com** and **x.com**: open each in Safari, tap **aA** › **Userscripts** › **Always Allow on This Website**.
+6. Open **instagram.com** in Safari and log in. You'll see a small green **CF** button above the bottom bar; tap it for settings.
 
 Tips:
-- Use Instagram in a **Safari tab**, not the Instagram app. Safari extensions don't run inside the app or in Home Screen web apps. Adding instagram.com to your Safari Favourites makes it one tap away.
+- Use Instagram, YouTube and X in **Safari tabs**, not their apps. Safari extensions don't run inside the app or in Home Screen web apps. Adding instagram.com to your Safari Favourites makes it one tap away.
 - You can delete the Instagram app, or move it off your Home Screen, so you're not tempted back into Reels.
 
 ## Install on a computer
@@ -61,7 +78,7 @@ test/                     end-to-end test with fixture pages
 
 ## Adding / enabling sites
 
-**Enable YouTube or X:** add them to `cleanfeed.config.json`, then rebuild:
+**Choose sites:** list them in `cleanfeed.config.json`, then rebuild:
 
 ```json
 { "sites": ["instagram", "youtube", "twitter"], "timeLimit": false }

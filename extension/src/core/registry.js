@@ -7,7 +7,7 @@
 (function (g) {
   'use strict';
   const CF = (g.CleanFeed = g.CleanFeed || {});
-  CF.version = '0.3.0';
+  CF.version = '0.4.0';
   CF.sites = CF.sites || {};
   // Build-time options (set from cleanfeed.config.json by scripts/build.mjs).
   CF.options = Object.assign({ timeLimit: false }, CF.options);
@@ -23,6 +23,8 @@
     suggested: { label: 'Hide suggested content', default: false },
     seen:      { label: 'Hide posts you have already seen', default: true },
     stories:   { label: 'Hide stories you have watched or muted', default: true },
+    explore:   { label: 'Hide the Explore feed (search still works)', default: true },
+    promos:    { label: 'Hide promos ("open the app" banners, upsells, nag pop-ups)', default: true },
   };
 
   /**
@@ -35,6 +37,7 @@
    *   itemSelector: 'css',                 // required: a "post" in any feed
    *   rules: [{ id, feature, test(el, ctx) -> bool }],          // classify posts
    *   css: { ads: ['selector', ...], shorts: [...] },           // always-hidden page parts
+   *   pageCss: [{ feature, match: /path-regex/, selectors: [...] }], // hidden only on matching pages
    *   blockedPaths: [{ feature, match: /regex/, redirect?(m) -> url, what?: 'Reels', home?: '/' }],
    *   getItemId(el) -> string|null,        // stable id for "seen" tracking
    *   isFeedPage(location) -> bool,        // where seen posts get hidden
@@ -51,6 +54,7 @@
     def.features = def.features || {};
     def.rules = def.rules || [];
     def.css = def.css || {};
+    def.pageCss = def.pageCss || [];
     def.blockedPaths = def.blockedPaths || [];
     def.isFeedPage = def.isFeedPage || (() => true);
     CF.sites[def.id] = def;

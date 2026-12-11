@@ -1,5 +1,6 @@
 /*
- * CleanFeed adapter — X / Twitter (x.com, twitter.com).
+ * CleanFeed adapter — X / Twitter (x.com, twitter.com). Built for mobile x.com
+ * in iPhone Safari; the same markup is used on desktop.
  * X has no Reels, so this adapter simply doesn't declare the "shorts"
  * feature, and the settings screen won't show that toggle.
  */
@@ -25,8 +26,10 @@
     hosts: ['x.com', 'twitter.com'],
     features: {
       ads: { label: 'Block ads & promoted posts' },
-      suggested: { label: 'Hide "Who to follow", trends & Premium upsells' },
-      seen: {},
+      suggested: { label: 'Hide "Who to follow", topics & trends', default: true },
+      seen: { label: 'Hide posts you have already seen (Home)' },
+      explore: { label: 'Hide Explore / trending (search still works)' },
+      promos: { label: 'Hide Premium, Grok & "open the app" promos' },
     },
 
     itemSelector: 'div[data-testid="cellInnerDiv"]',
@@ -47,9 +50,39 @@
       suggested: [
         'aside[aria-label="Who to follow"]',
         '[data-testid="sidebarColumn"] section:has([aria-label="Timeline: Trending now"])',
-        '[data-testid="sidebarColumn"] div:has(> aside[aria-label="Subscribe to Premium"])',
-        '[data-testid="super-upsell-UpsellCardRenderedNotifications"]',
       ],
+      promos: [
+        '[data-testid="sidebarColumn"] div:has(> aside[aria-label="Subscribe to Premium"])',
+        'aside[aria-label="Subscribe to Premium"]',
+        '[data-testid="super-upsell-UpsellCardRenderedNotifications"]',
+        'a[href="/i/premium_sign_up"]', 'a[href="/i/verified-choose"]', 'a[href^="/i/premium"]',
+        'a[href="/i/grok"]', 'a[href^="/i/grok"]', '[data-testid="GrokDrawer"]',
+        'a[href="/i/verified-orgs-signup"]', 'a[href="/jobs"]',
+        '[role="navigation"] a[aria-label="Grok"]', '[role="navigation"] a[aria-label="Premium"]',
+      ],
+    },
+
+    caughtUpText: "You've seen all the new posts on your timeline.",
+
+    // Explore: keep the search box (and /search results), hide tabs + trends.
+    pageCss: [
+      {
+        feature: 'explore', match: /^\/explore(\/|$)/,
+        selectors: [
+          '[data-testid="primaryColumn"] [role="tablist"]',
+          '[data-testid="primaryColumn"] section',
+          '[data-testid="primaryColumn"] [aria-label^="Timeline: Explore"]',
+          '[data-testid="primaryColumn"] [aria-label^="Timeline: Trending"]',
+        ],
+      },
+    ],
+
+    onScan(ctx) {
+      if (!ctx.on('promos')) return;
+      dom.hideBanners(ctx, 'promos', /^(Open app|Open in app|Get the app|Use the app|Buka aplikasi)$/i,
+        'a[href*="apps.apple.com"], a[href*="itunes.apple.com"]');
+      dom.dismissDialogs(/(turn on notifications|subscribe to premium|get verified|upgrade to premium|try premium|aktifkan notifikasi)/i,
+        /^(not now|maybe later|no thanks|lain kali|nanti saja)$/i);
     },
 
     getItemId(el) {

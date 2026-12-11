@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>YouTube (fixture)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font-family: Roboto, -apple-system, sans-serif; }
+  ytm-rich-item-renderer, ytm-reel-shelf-renderer, ytm-rich-section-renderer { display: block; height: 260px; margin: 8px; background: #f2f2f2; }
+  ytm-pivot-bar-renderer { position: fixed; bottom: 0; left: 0; right: 0; height: 48px; display: flex; background: #fff; border-top: 1px solid #ddd; }
+  ytm-pivot-bar-item-renderer { flex: 1; text-align: center; padding-top: 14px; }
+  ytm-chip-cloud-chip-renderer { display: inline-block; padding: 6px 10px; margin: 4px; background: #eee; border-radius: 8px; }
+  ytm-mealbar-promo-renderer { display: block; position: fixed; bottom: 48px; left: 0; right: 0; height: 60px; background: #333; color: #fff; }
+</style></head>
+<body>
+<div class="chips"><ytm-chip-cloud-chip-renderer>All</ytm-chip-cloud-chip-renderer><ytm-chip-cloud-chip-renderer id="chip-shorts">Shorts</ytm-chip-cloud-chip-renderer><ytm-chip-cloud-chip-renderer>Music</ytm-chip-cloud-chip-renderer></div>
+<div id="player" class="html5-video-player ad-showing"><video id="vid"></video><button class="ytp-skip-ad-button" onclick="window.__skipped = (window.__skipped||0)+1">Skip</button></div>
+<ytm-rich-item-renderer id="yt-normal"><a href="/watch?v=NORMAL0001">A normal video</a></ytm-rich-item-renderer>
+<ytm-rich-item-renderer id="yt-ad"><ad-slot-renderer><a href="https://example.com/ad">Ad · Buy now</a></ad-slot-renderer></ytm-rich-item-renderer>
+<ytm-reel-shelf-renderer id="yt-shorts-shelf"><a href="/shorts/SHORT00001">short 1</a><a href="/shorts/SHORT00002">short 2</a></ytm-reel-shelf-renderer>
+<ytm-rich-section-renderer id="yt-shorts-section"><div><ytm-shorts-lockup-view-model><a href="/shorts/SHORT00003">short 3</a></ytm-shorts-lockup-view-model></div></ytm-rich-section-renderer>
+<ytm-rich-item-renderer id="yt-normal-2"><a href="/watch?v=NORMAL0002">Another video</a></ytm-rich-item-renderer>
+<ytm-mealbar-promo-renderer id="yt-mealbar">Try YouTube Premium free</ytm-mealbar-promo-renderer>
+<ytm-pivot-bar-renderer>
+  <ytm-pivot-bar-item-renderer id="tab-home"><div class="pivot-bar-item-tab pivot-w2w">Home</div></ytm-pivot-bar-item-renderer>
+  <ytm-pivot-bar-item-renderer id="tab-shorts"><div class="pivot-bar-item-tab pivot-shorts">Shorts</div></ytm-pivot-bar-item-renderer>
+  <ytm-pivot-bar-item-renderer id="tab-subs"><div class="pivot-bar-item-tab pivot-subs">Subscriptions</div></ytm-pivot-bar-item-renderer>
+</ytm-pivot-bar-renderer>
+<script>
+  // End the "ad" after 2s, like YouTube removing .ad-showing.
+  setTimeout(() => document.getElementById('player').classList.remove('ad-showing'), 2000);
+</script>
+</body></html>

@@ -34,6 +34,14 @@
   <div><span><div><a href="/direct/inbox/">Messages</a></div></span></div>
   <div><span><div><a href="/me/">Profile</a></div></span></div>
 </nav>
+<div id="open-app-banner" style="position:fixed;top:0;left:0;right:0;height:44px;background:#fafafa;z-index:9;display:flex;align-items:center;gap:8px;padding:0 10px">
+  <span>Instagram</span><a href="https://apps.apple.com/app/instagram/id389801252">Open app</a>
+</div>
+<div id="notif-dialog" role="dialog" style="position:fixed;inset:30% 10%;background:#fff;border:1px solid #ccc;z-index:10;padding:20px">
+  <h3>Turn on Notifications</h3><p>Know right away when people follow you.</p>
+  <button onclick="this.closest('[role=dialog]').remove()">Turn On</button>
+  <button id="not-now" onclick="this.closest('[role=dialog]').remove(); window.__dismissed = true">Not Now</button>
+</div>
 <main role="main">
   <div class="stories"><ul>
     <li id="story-own"><div role="button" aria-label="Your story"><span class="av"></span></div>Your story</li>
@@ -76,6 +84,10 @@
   <article id="suggested-follow">
     <header><a href="/someone/"><span>someone</span></a><span>•</span><div role="button">Follow</div></header>
     <a href="/reel/SUGG02/">a reel from someone you don't follow</a>
+  </article>
+  <article id="threads-promo">
+    <div><span>Discover more on Threads</span></div>
+    <a href="https://www.threads.com/@someone/post/abc">thread</a>
   </article>
   <article id="normal-b">
     <header><a href="/carol/"><span>carol</span></a><span>•</span><a href="/p/BBBBB2/"><time>3h</time></a></header>

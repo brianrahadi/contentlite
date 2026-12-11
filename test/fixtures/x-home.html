@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>X (fixture)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; }
+  [data-testid="cellInnerDiv"] { border-bottom: 1px solid #eee; padding: 10px; }
+  .tweet { height: 700px; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; height: 50px; display: flex; justify-content: space-around; align-items: center; background: #fff; border-top: 1px solid #ddd; }
+</style></head>
+<body>
+<div data-testid="primaryColumn">
+  <div data-testid="cellInnerDiv" id="x-normal-1"><article data-testid="tweet" class="tweet">
+    <div data-testid="User-Name"><span>Alice</span><span>@alice</span><a href="/alice/status/1111111111"><time>2h</time></a></div>
+    <div data-testid="tweetText"><span>Good morning</span></div></article></div>
+  <div data-testid="cellInnerDiv" id="x-ad"><article data-testid="tweet">
+    <div data-testid="User-Name"><span>BigBrand</span><span>@bigbrand</span></div><div><span>Ad</span></div>
+    <div data-testid="tweetText"><span>Buy our thing</span></div></article></div>
+  <div data-testid="cellInnerDiv" id="x-wtf-head"><div><h2 role="heading"><span>Who to follow</span></h2></div></div>
+  <div data-testid="cellInnerDiv" id="x-wtf-user"><div data-testid="UserCell"><span>Somebody</span><button>Follow</button></div></div>
+  <div data-testid="cellInnerDiv" id="x-normal-2"><article data-testid="tweet" class="tweet">
+    <div data-testid="User-Name"><span>Bob</span><span>@bob</span><a href="/bob/status/2222222222"><time>3h</time></a></div>
+    <div data-testid="tweetText"><span>An Ad is just a word here</span></div></article></div>
+  <div data-testid="cellInnerDiv" id="x-spacer"><div style="height:40px"></div></div>
+</div>
+<aside aria-label="Subscribe to Premium" id="x-premium">Subscribe to Premium</aside>
+<nav role="navigation">
+  <a href="/home">Home</a><a href="/explore">Search</a><a href="/i/grok" aria-label="Grok" id="x-grok">Grok</a><a href="/notifications">Notifications</a>
+</nav>
+</body></html>

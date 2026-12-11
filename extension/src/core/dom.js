@@ -98,6 +98,43 @@
       return cur;
     },
 
+    /**
+     * Hide "open the app" style banners/buttons. `textRe` matches the button
+     * text; `linkSelector` matches links that are promos by themselves (e.g. App
+     * Store links). Hides the whole small fixed/sticky banner around it when
+     * there is one, never a big header.
+     */
+    hideBanners(ctx, feature, textRe, linkSelector) {
+      const sel = 'a, button, [role="button"]' + (linkSelector ? ', ' + linkSelector : '');
+      for (const el of document.querySelectorAll(sel)) {
+        if (el.closest('[data-cf-hidden]')) continue;
+        const isLink = linkSelector && el.matches(linkSelector);
+        if (!isLink) {
+          const t = dom.text(el);
+          if (!t || t.length > 40 || !textRe.test(t)) continue;
+        }
+        let target = el;
+        for (let n = el.parentElement, i = 0; n && n !== document.body && i < 6; n = n.parentElement, i++) {
+          const pos = getComputedStyle(n).position;
+          if (pos === 'fixed' || pos === 'sticky') {
+            const small = dom.text(n).length <= 150 && n.querySelectorAll('a, button, [role="button"]').length <= 3;
+            if (small) target = n;
+            break;
+          }
+        }
+        ctx.hide(target, feature, 'banner');
+      }
+    },
+
+    /** Click "Not now" on nag pop-ups whose text matches `textRe`. */
+    dismissDialogs(textRe, buttonRe) {
+      for (const d of document.querySelectorAll('[role="dialog"], [aria-modal="true"], [role="alertdialog"]')) {
+        if (!textRe.test(dom.text(d).slice(0, 500))) continue;
+        const btn = Array.from(d.querySelectorAll('button, [role="button"]')).find((b) => buttonRe.test(dom.text(b)));
+        if (btn && !btn.__cfClicked) { btn.__cfClicked = true; btn.click(); }
+      }
+    },
+
     whenRoot(fn) {
       if (document.documentElement) return fn();
       const mo = new MutationObserver(() => {
