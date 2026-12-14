@@ -7,7 +7,7 @@
 (function (g) {
   'use strict';
   const CF = (g.CleanFeed = g.CleanFeed || {});
-  CF.version = '0.4.1';
+  CF.version = '0.5.0';
   CF.sites = CF.sites || {};
   // Build-time options (set from cleanfeed.config.json by scripts/build.mjs).
   CF.options = Object.assign({ timeLimit: false }, CF.options);
@@ -24,6 +24,7 @@
     seen:      { label: 'Hide posts you have already seen', default: true },
     stories:   { label: 'Hide stories you have watched or muted', default: true },
     explore:   { label: 'Hide the Explore feed (search still works)', default: true },
+    forYou:    { label: 'Hide the algorithmic "For you" feed', default: true },
     promos:    { label: 'Hide promos ("open the app" banners, upsells, nag pop-ups)', default: true },
   };
 

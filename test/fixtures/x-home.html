@@ -9,6 +9,18 @@
 </style></head>
 <body>
 <div data-testid="primaryColumn">
+  <div role="tablist" id="x-home-tabs">
+    <div role="presentation" id="tab-foryou-wrap"><a href="/home" role="tab" aria-selected="true" id="tab-foryou"><span>For you</span></a></div>
+    <div role="presentation"><a href="/home" role="tab" aria-selected="false" id="tab-following"><span>Following</span></a></div>
+  </div>
+  <script>
+    // Like X: clicking a tab switches the timeline without reloading.
+    document.querySelectorAll('#x-home-tabs [role=tab]').forEach((t) => t.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelectorAll('#x-home-tabs [role=tab]').forEach((o) => o.setAttribute('aria-selected', String(o === t)));
+      window.__tab = t.id;
+    }));
+  </script>
   <div data-testid="cellInnerDiv" id="x-normal-1"><article data-testid="tweet" class="tweet">
     <div data-testid="User-Name"><span>Alice</span><span>@alice</span><a href="/alice/status/1111111111"><time>2h</time></a></div>
     <div data-testid="tweetText"><span>Good morning</span></div></article></div>

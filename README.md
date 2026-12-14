@@ -20,6 +20,7 @@ A free, private feed cleaner for **Instagram, YouTube and X**, made for **iPhone
 - Off by default, with a switch in settings: hiding videos you've already seen.
 
 ### X / Twitter (x.com)
+- **No "For you".** The algorithmic tab is hidden and Home always opens on **Following**.
 - **No ads or suggestions.** Removes promoted posts, "Who to follow", topics and trends.
 - **Seen posts are removed** from Home, with the same "You're all caught up" screen.
 - **Explore is switched off.** Trends and tabs are hidden, but search still works.

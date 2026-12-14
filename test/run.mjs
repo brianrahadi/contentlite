@@ -280,6 +280,10 @@ async function iphoneYouTubeAndX() {
   let x = await xh();
   check('[X] normal posts stay (incl. one that says "Ad" in its text)', x['x-normal-1'] === '' && x['x-normal-2'] === '', JSON.stringify(x));
   check('[X] promoted post hidden', x['x-ad'] === 'promoted');
+  check('[X] switched from "For you" to Following', await page.evaluate(() =>
+    window.__tab === 'tab-following' && document.getElementById('tab-following').getAttribute('aria-selected') === 'true'));
+  check('[X] "For you" tab hidden, Following tab shown', !(await shown(page, '#tab-foryou')) && await shown(page, '#tab-following'));
+  check('[X] timeline visible again after switching', !(await page.evaluate(() => document.documentElement.hasAttribute('data-cf-switching'))) && await shown(page, '#x-normal-1'));
   check('[X] "Who to follow" hidden', x['x-wtf-head'] === 'who-to-follow' && x['x-wtf-user'] === 'who-to-follow');
   check('[X] Premium + Grok promos hidden', !(await shown(page, '#x-premium')) && !(await shown(page, '#x-grok')));
   await page.screenshot({ path: path.join(shots, 'iphone-x.png') });
